@@ -1,0 +1,11 @@
+from django.urls import path
+
+from .views import (
+    CourseCertificationMappingDetailAPIView,
+    CourseCertificationMappingListCreateAPIView,
+)
+
+urlpatterns = [
+    path('course-certification-mappings/', CourseCertificationMappingListCreateAPIView.as_view(), name='course-certification-mapping-list'),
+    path('course-certification-mappings/<int:pk>/', CourseCertificationMappingDetailAPIView.as_view(), name='course-certification-mapping-detail'),
+]
